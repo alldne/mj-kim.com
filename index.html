@@ -294,6 +294,9 @@
      The source PNG stays intact, including its original background colors. */
   .slide-number-mask{ position:absolute; left:90.520833%; top:96.481481%; width:5.729167%; height:2.592593%; background-size:1745.454545% 13500%; background-position:96.022099% 99.813433%; background-repeat:no-repeat; pointer-events:none; }
   .slide-video{ position:absolute; object-fit:cover; }
+  .band--prototype{ padding-bottom:0; }
+  .prototype-video{ display:block; width:100%; height:auto; margin-top:36px; border-radius:0; background:#212633; pointer-events:none; }
+  .prototype-video::-webkit-media-controls{ display:none!important; }
 
   /* ---------- page transitions ---------- */
   #app{ animation:fade .35s ease both; }
@@ -358,7 +361,8 @@ const CASES = [
       {tag:'Delivery', h:'Complex data, clear decisions, on site', p:'Dense energy and space data compressed into a mobile decision surface. Partner, engineering, and business requirements converged through weekly CTO·VP reviews and shipped as the AI Office prototype at CES 2025.', src:'assets/covers/cover_ces.png', alt:'CES 2025 AI Office exhibit with an architectural model and digital twin display'},
       {tag:'Separate project · Design systems', h:'Design token validation', p:'A shared workflow for design-asset governance and implementation QA. I conceived a validation tool that connects design tokens, implementation rules, and the rendered interface so teams can verify changes against a common standard.', textOnly:true, detail:{h:'Business and product challenge', p:'Design assets and production code were maintained on separate paths. Every change to color, radius, spacing, or typography required individual updates and repeated manual QA. The challenge was to make shared standards executable, keep design and engineering aligned, and identify which decisions still needed human judgment.'}},
       {governance:true, h:'AI-readable system'},
-      {tag:'3 Adoption', h:'From one-off fixes to shared updates', p:'I proposed and built the initial design-token PoC, then created training materials to connect developer efficiency with design consistency. I visited development teams to deliver two sessions. More than 50 developers subsequently performed updates independently, and their feedback informed the tool. The workflow takes Figma Variables into DTCG-format token JSON, shared through internal GitHub pull requests with Tokens Studio for Figma. Developers run npm run build, and Style Dictionary generates CSS custom properties so interfaces reference shared values instead of hardcoded colors and spacing.', detail:{h:'From a shared URL to conformance checks', p:'I introduced a Storybook-based review workflow. Developers share the URL of their implemented web interface with the design team. The design team enters that URL in the validation tool, which retrieves the implementation code and checks its conformance with shared design standards. This gives design and engineering a common basis for reviewing changes, with decisions that require judgment left to people.'}, from:'EN · 12', src:'assets/decks/EN · 12.png'}
+      {tag:'3 Adoption', h:'From one-off fixes to shared updates', p:'I proposed and built the initial design-token PoC, then created training materials to connect developer efficiency with design consistency. I visited development teams to deliver two sessions. More than 50 developers subsequently performed updates independently, and their feedback informed the tool. The workflow takes Figma Variables into DTCG-format token JSON, shared through internal GitHub pull requests with Tokens Studio for Figma. Developers run npm run build, and Style Dictionary generates CSS custom properties so interfaces reference shared values instead of hardcoded colors and spacing.', detail:{h:'From a shared URL to conformance checks', p:'I introduced a Storybook-based review workflow. Developers share the URL of their implemented web interface with the design team. The design team enters that URL in the validation tool, which retrieves the implementation code and checks its conformance with shared design standards. This gives design and engineering a common basis for reviewing changes, with decisions that require judgment left to people.'}, from:'EN · 12', src:'assets/decks/EN · 12.png'},
+      {tag:'Implementation', h:'From foundations to implementation', prototypeVideo:{src:'assets/videos/samsung-hvac-prototype.mp4', poster:'assets/videos/samsung-hvac-prototype-poster.jpg', alt:'Interactive HVAC prototype showing connected building equipment, flow paths, and equipment status'}, p:'I applied the shared design foundations to an interactive HTML prototype for the Digital Twin experience. Understanding how building equipment operates, how sensors describe its state, and how systems connect helped me turn device topology into a B2B experience for monitoring and inspection.', textOnly:true, detail:{h:'Making system behavior tangible', p:'The prototype brings equipment relationships, operating states, and flow direction into an executable model. Engineers can select equipment, inspect its metrics and alerts, and expand grouped devices to understand the system in context. The software team used this model as a reference for the Digital Twin implementation.'}}
 
     ]},
   { slug:'domino-mvp', meta:'Domino App', title:'0\u21921 product and business strategy', line:'Founding team member. Priorities, problem framing, and the design that anchored a \u20a910B (about $7M) raise.',
@@ -608,17 +612,17 @@ function stopSlideVideos(){
 }
 function bindSlideVideos(){
   stopSlideVideos();
-  slideVideos = [...document.querySelectorAll('.slide-video')];
+  slideVideos = [...document.querySelectorAll('.slide-video, .prototype-video')];
   videoObserver = new IntersectionObserver(entries => entries.forEach(({target:video, isIntersecting}) => {
     if (!slideVideos.includes(video)) return;
     if (isIntersecting && videoVisible(video)) {
-      video.play().catch(error => { if (error.name === 'NotAllowedError' && videoVisible(video)) video.controls = true; });
+      video.play().catch(error => { if (!video.classList.contains('prototype-video') && error.name === 'NotAllowedError' && videoVisible(video)) video.controls = true; });
     } else video.pause();
   }));
   slideVideos.forEach(video => {
     video.muted = true; video.autoplay = true;
     video.onplay = () => { if (!videoVisible(video)) video.pause(); };
-    video.onerror = () => { video.hidden = true; video.pause(); };
+    video.onerror = () => { if (!video.classList.contains('prototype-video')) video.hidden = true; video.pause(); };
     videoObserver.observe(video);
   });
 }
@@ -908,7 +912,7 @@ function renderCase(slug){
     ${c.slug === 'domino-mvp' ? DominoZoom.render() : ''}
     ${c.background ? DominoBackground.render(esc(c.background)) : ''}
     ${c.blocks.map((b, k) => b.governance ? SamsungGovernance.render() : b.voiceFeature ? SiriStory.renderVoice() : `${c.slug === 'line' && b.from === 'LINE Siri 02' ? SiriStory.renderChip() : ''}
-      <section class="band ${k % 2 === 0 ? 'alt' : ''}">
+      <section class="band ${k % 2 === 0 ? 'alt' : ''}${b.prototypeVideo ? ' band--prototype' : ''}">
         <div class="slide wrap">
           ${c.slug === 'meta' && b.from === 'EN · 44' ? solutionAccordionHTML(c, b) : `
           ${c.slug === 'domino-mvp' ? `<span class="tag">${esc(b.tag)}</span>` : ''}
@@ -923,6 +927,7 @@ function renderCase(slug){
           ${b.textOnly ? '' : b.cards ? contextCardsHTML(b.cards, c.slug) : b.slides ? carouselHTML(c, k) : kvHTML({from:b.from, src:b.src||'', alt:b.alt||b.h, request:c.slug})}
           `}
         </div>
+        ${b.prototypeVideo ? `<video class="prototype-video" src="${esc(b.prototypeVideo.src)}" poster="${esc(b.prototypeVideo.poster)}" width="1920" height="974" aria-label="${esc(b.prototypeVideo.alt)}" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" preload="metadata"></video>` : ''}
       </section>`).join('')}
     <section class="band dark">
       <div class="impact wrap">
