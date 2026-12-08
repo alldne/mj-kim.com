@@ -2,18 +2,25 @@
 (() => {
   const nav = document.getElementById('nav');
   if (!nav) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const colors = canvas.getContext('2d', { willReadFrequently: true });
   let pending = 0;
   function backgroundAtHeader() {
     const y = Math.min(innerHeight - 1, nav.getBoundingClientRect().bottom - 1);
     const under = document.elementsFromPoint(innerWidth / 2, y).find(el => !nav.contains(el) && el !== nav);
     const layers = [];
     for (let el = under; el; el = el.parentElement) {
-      const c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g)?.map(Number);
-      if (c && (c[3] ?? 1) > 0) layers.push(c);
+      layers.push(getComputedStyle(el).backgroundColor);
     }
-    let rgb = [255, 255, 255];
-    for (const c of layers.reverse()) rgb = rgb.map((v, i) => v * (1 - (c[3] ?? 1)) + c[i] * (c[3] ?? 1));
-    return rgb;
+    // Let the browser resolve CSS color spaces and alpha into sRGB bytes.
+    colors.fillStyle = '#fff';
+    colors.fillRect(0, 0, 1, 1);
+    for (const color of layers.reverse()) {
+      colors.fillStyle = color;
+      colors.fillRect(0, 0, 1, 1);
+    }
+    return Array.from(colors.getImageData(0, 0, 1, 1).data).slice(0, 3);
   }
   function update() {
     pending = 0;
