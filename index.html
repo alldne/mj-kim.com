@@ -49,7 +49,7 @@
     font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
   img{ max-width:100%; display:block; }
   a{ color:inherit; text-decoration:none; }
-  p a:not(.btn), .note a{ font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  p a:not(.btn), .note a{ color:var(--text); opacity:1; font-weight:400; text-decoration:underline; text-underline-offset:3px; }
   .wrap{ max-width:var(--max); margin:0 auto; padding-left:max(var(--gutter),env(safe-area-inset-left,0px)); padding-right:max(var(--gutter),env(safe-area-inset-right,0px)); }
   .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
@@ -151,6 +151,7 @@
   .carousel-controls button:hover{ background:var(--surface-2); }
   .carousel-controls .carousel-count{ min-width:38px; font-variant-numeric:tabular-nums; }
   .band{ padding:clamp(56px,8vw,112px) 0; }
+  .band--agent-context{ padding-bottom:calc(clamp(56px,8vw,112px) + 48px); }
   .band.alt{ background:var(--surface); }
   .band.dark{ background:var(--bg-dark); color:var(--text-inverse); }
   .band.dark .muted, .band.dark .tag-ghost{ color:rgba(245,245,247,.6); }
@@ -284,7 +285,7 @@
   @media (max-width:640px){ .row{ grid-template-columns:1fr; gap:8px; } }
   .note{ background:var(--surface); border-radius:var(--radius); padding:clamp(24px,4vw,40px); margin-bottom:clamp(56px,8vw,96px); }
   .note p{ margin:16px 0; max-width:70ch; font-size:clamp(16px,1.6vw,18px); }
-  .note a{ font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+  .note a{ font-weight:400; text-decoration:underline; text-underline-offset:4px; }
 
   /* ---------- footer ---------- */
   footer .wrap{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; justify-content:space-between; padding-top:34px; padding-bottom:34px; font-size:13px; color:var(--muted); }
@@ -311,7 +312,7 @@
 <link rel="stylesheet" href="domino-zoom.css?v=mobile-memory-1">
 <link rel="stylesheet" href="domino-background.css?v=2074-4">
 <link rel="stylesheet" href="siri-story.css?v=shared-petal-pink-4">
-<link rel="stylesheet" href="samsung-story.css?v=overview-link-5">
+<link rel="stylesheet" href="samsung-story.css?v=normal-links-6">
 <link rel="stylesheet" href="samsung-governance.css?v=section-spacing-2">
 <link rel="stylesheet" href="samsung-workspace.css?v=device-gap-4">
 </head>
@@ -362,7 +363,7 @@ const CASES = [
     stats:[['Org-wide','Led the adoption of shared design standards and validation workflows across engineering and partner teams.'],['0','hard-coded design values. Engineers used my design system as the foundation for AI-driven development, applying shared tokens instead of manually specifying values.'],['CES 2025','AI Office mobile prototype, from brief to exhibit in 3 months']],
     blocks:[
       {tag:'Delivery', h:'Complex data, clear decisions, on site', p:'Dense energy and space data compressed into a mobile decision surface. Partner, engineering, and business requirements converged through weekly CTO·VP reviews and shipped as the AI Office prototype at CES 2025.', src:'assets/covers/cover_ces.png', alt:'CES 2025 AI Office exhibit with an architectural model and digital twin display'},
-      {tag:'Connected experience', h:'One agent experience, from mobile to the building', beforeStory:true, headingAnimation:{src:'assets/samsung-ai-stars.webp', still:'assets/samsung-ai-stars-still.webp'}, links:[{label:'SmartThings Pro',href:'https://www.samsung.com/us/business/industries/smartthings-pro/'},{label:'AI Office',href:'https://www.youtube.com/watch?v=lZKKYWmgISg&t=2s'},{label:'Digital Twin',href:'https://www.youtube.com/watch?v=vph6Vr9yrmA'}], p:'I extended the AI Agent experience from SmartThings Pro AI Office on mobile into Digital Twin, using the same design system. I retained familiar mobile interactions while adapting the experience to Unity and its web-view interface, so users could interact with the agent while keeping the building navigation in view. Connected to the 3D building and AR experience, the agent can navigate to a floor or zone, inspect equipment, review energy consumption, and simulate energy-saving plans in response to a request.', textOnly:true, detail:{h:'A shared foundation across the entire web view', p:'I defined the token system behind the Digital Twin web-view interfaces and worked with engineering to carry it into a component-driven development environment. The current production AI Agent screens are under NDA and are not shown here. The linked public materials show earlier versions, so their UI may differ from the current improved prototype. The Cotton design system is being applied in the second half of 2026.'}},
+      {tag:'Connected experience', h:'One agent experience, from mobile to the building', beforeStory:true, headingAnimation:{src:'assets/samsung-ai-stars.webp', still:'assets/samsung-ai-stars-still.webp'}, links:[{label:'SmartThings Pro',href:'https://www.samsung.com/us/business/industries/smartthings-pro/'},{label:'AI Office',href:'https://www.youtube.com/watch?v=lZKKYWmgISg&t=2s'},{label:'Digital Twin',href:'https://www.youtube.com/watch?v=vph6Vr9yrmA'}], p:'I extended the AI Agent experience from SmartThings Pro AI Office on mobile into Digital Twin, using the same design system. I retained familiar mobile interactions while adapting the experience to Unity and its web-view interface, so users could interact with the agent while keeping the building navigation in view. Connected to the 3D building and AR experience, the agent can navigate to a floor or zone, inspect equipment, review energy consumption, and simulate energy-saving plans in response to a request.', textOnly:true, detail:{h:'A shared foundation across the entire web view', p:'I defined the token system behind the Digital Twin web-view interfaces and worked with engineering to carry it into a component-driven development environment. The current production AI Agent screens are under NDA and are not shown here. The linked public materials show earlier versions, so their UI may differ from the current improved prototype.'}},
       {tag:'Separate project · Design systems', h:'Design token validation', p:'A shared workflow for design-asset governance and implementation QA. I conceived a validation tool that connects design tokens, implementation rules, and the rendered interface so teams can verify changes against a common standard.', textOnly:true, detail:{h:'Business and product challenge', p:'Design assets and production code were maintained on separate paths. Every change to color, radius, spacing, or typography required individual updates and repeated manual QA. The challenge was to make shared standards executable, keep design and engineering aligned, and identify which decisions still needed human judgment.'}},
       {governance:true, h:'AI-readable system'},
       {tag:'3 Adoption', h:'From one-off fixes to shared updates', p:'I proposed and built the initial design-token PoC, then created training materials to connect developer efficiency with design consistency. I visited development teams to deliver two sessions. More than 50 developers subsequently performed updates independently, and their feedback informed the tool. The workflow takes Figma Variables into DTCG-format token JSON, shared through internal GitHub pull requests with Tokens Studio for Figma. Developers run npm run build, and Style Dictionary generates CSS custom properties so interfaces reference shared values instead of hardcoded colors and spacing.', detail:{h:'From a shared URL to conformance checks', p:'I introduced a Storybook-based review workflow. Developers share the URL of their implemented web interface with the design team. The design team enters that URL in the validation tool, which retrieves the implementation code and checks its conformance with shared design standards. This gives design and engineering a common basis for reviewing changes, with decisions that require judgment left to people.'}, from:'EN · 12', src:'assets/decks/EN · 12.png'},
@@ -911,7 +912,7 @@ function renderCase(slug){
   document.title = `${c.title} | Minjung Kim`;
   const hero = c.blocks[c.blocks.length - 1];
   const renderBlock = (b, k) => b.governance ? SamsungGovernance.render() : b.voiceFeature ? SiriStory.renderVoice() : `${c.slug === 'line' && b.from === 'LINE Siri 02' ? SiriStory.renderChip() : ''}
-      <section class="band ${k % 2 === 0 ? 'alt' : ''}${b.prototypeVideo ? ' band--prototype' : ''}">
+      <section class="band ${k % 2 === 0 ? 'alt' : ''}${b.prototypeVideo ? ' band--prototype' : ''}${b.beforeStory ? ' band--agent-context' : ''}">
         <div class="slide wrap">
           ${c.slug === 'meta' && b.from === 'EN · 44' ? solutionAccordionHTML(c, b) : `
           ${c.slug === 'domino-mvp' ? `<span class="tag">${esc(b.tag)}</span>` : ''}

@@ -50,5 +50,5 @@
  .samsung-story--hero.samsung-story--motion .samsung-story__visual{width:100%;height:auto;aspect-ratio:974/747;max-height:calc(100svh - 190px);min-height:0;flex:0 1 auto;margin:0 auto}
 }
 
-.samsung-story__overview a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.samsung-story__overview a{color:var(--text);font-weight:400;text-decoration:underline;text-underline-offset:3px}
 .samsung-story__stage .samsung-story__overview a{color:#17181a}
