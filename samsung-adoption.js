@@ -6,9 +6,9 @@ window.SamsungAdoption = (() => {
       { label: 'After PoC', value: 52, display: '52.0%', detail: 'After the two-week pilot: 64 token references and 59 hard-coded values. Categories without pipeline tokens remained hard-coded.' },
       { label: 'Dec 9, 2026', value: 97.8, display: '97.8%', detail: 'The same two widgets after continued iteration: 88 token references and 2 hard-coded values.' }
     ]},
-    { name: 'App-wide cleanup', scope: '179 CSS files · December 9, 2026', change: '+7.8 pp', points: [
-      { label: 'Before cleanup', value: 82.4, display: '82.4%', detail: 'Before the December 9 cleanup: 82.4% adoption across the expanded app. New screens had introduced additional hard-coded values.' },
-      { label: 'After cleanup', value: 90.2, display: '90.2%', detail: 'After the December 9 cleanup: 7,710 token references and 842 hard-coded values across 179 CSS files. Adoption increased by 7.8 percentage points.' }
+    { name: 'App-wide cleanup', scope: 'Oct 29–Dec 9, 2026 · Approximately six weeks', change: '+10.7 pp', points: [
+      { label: 'Oct 29, 2026', value: 79.5, display: '79.5%', detail: 'Following the October 29 rollout, app-wide token adoption reached 79.5%. The app scope expanded between this audit and December 9.' },
+      { label: 'Dec 9, 2026', value: 90.2, display: '90.2%', detail: 'By December 9: 90.2% adoption across 179 CSS files, with 7,710 token references and 842 hard-coded values. Up 10.7 percentage points since October 29 as the app scope expanded; 179 files describes the latest audit.' }
     ]}
   ];
   const timeline = [
@@ -33,11 +33,11 @@ window.SamsungAdoption = (() => {
       <div class="adoption-chart">${chart(0)}</div>
       <div class="adoption-table-scroll" tabindex="0" role="region" aria-label="Impact evidence table"><table><caption>Measured impact</caption><thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Evidence</th></tr></thead><tbody>
         <tr><th scope="row">Pilot widget token adoption</th><td>0% → 52.0% → 97.8%</td><td>Same two widgets: before PoC, after PoC, and Dec 9</td></tr>
-        <tr><th scope="row">App-wide token adoption</th><td>82.4% → 90.2%<br><small>+7.8 percentage points</small></td><td>Before and after the Dec 9 cleanup · 179 CSS files</td></tr>
+        <tr><th scope="row">App-wide token adoption</th><td>79.5% → 90.2%<br><small>+10.7 percentage points</small></td><td>Oct 29 → Dec 9 · Approximately six weeks. App scope expanded; the latest audit covers 179 CSS files</td></tr>
         <tr><th scope="row">Code changes driven by UX decisions</th><td>1,147</td><td>405 changes on Oct 30 + 742 replacements on Dec 9</td></tr>
       </tbody></table></div>
       <p class="adoption-method">Token adoption = token references ÷ (token references + hard-coded values). Code changes and replacements are distinct from the net reduction in hard-coded values. These measurements describe CSS token use.</p>
-      <details class="adoption-timeline"><summary>UX contribution timeline <span>July–December 2026</span></summary><div class="adoption-table-scroll" tabindex="0" role="region" aria-label="UX contribution timeline table"><table><caption>From enablement to adoption</caption><thead><tr><th scope="col">Date</th><th scope="col">UX contribution</th><th scope="col">Type</th><th scope="col">Results</th></tr></thead><tbody>${timeline.map(row=>`<tr><th scope="row">${row[0]}</th>${row.slice(1).map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="adoption-method">Historical audits cover different code scopes as the app expanded. The charts keep the same-widget series and same-day app comparison separate. The final timeline row is planned work.</p></details>
+      <section class="adoption-timeline"><h3>UX contribution timeline <span>July–December 2026</span></h3><div class="adoption-table-scroll" tabindex="0" role="region" aria-label="UX contribution timeline table"><table><caption>From enablement to adoption</caption><thead><tr><th scope="col">Date</th><th scope="col">UX contribution</th><th scope="col">Type</th><th scope="col">Results</th></tr></thead><tbody>${timeline.map(row=>`<tr><th scope="row">${row[0]}</th>${row.slice(1).map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="adoption-method">Historical audits cover different code scopes as the app expanded. The charts keep the same-widget series separate from the app-wide trend across expanding scope. The final timeline row is planned work.</p></section>
     </div>`;
   }
   function mount() {

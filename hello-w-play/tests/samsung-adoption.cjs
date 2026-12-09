@@ -16,7 +16,7 @@ async function inspect(page, section, label) {
   const table = section.getByRole('table').first();
   check(label+' evidence table visible',await table.isVisible());
   const evidence = compact(await table.innerText());
-  for (const value of ['0%','52.0%','97.8%','82.4%','90.2%','7.8','179','1147','405','742']) {
+  for (const value of ['0%','52.0%','97.8%','79.5%','90.2%','10.7','179','1147','405','742']) {
     check(label+' evidence includes '+value,evidence.includes(value),evidence);
   }
   const pilot = section.getByRole('button',{name:'Pilot widgets',exact:true});
@@ -37,23 +37,27 @@ async function inspect(page, section, label) {
   }
   await app.click();
   check(label+' click selects app',await app.getAttribute('aria-pressed')==='true');
-  for (const [name,percentage] of [['Before cleanup','82.4%'],['After cleanup','90.2%']]) {
+  for (const [name,percentage] of [['Oct 29, 2026','79.5%'],['Dec 9, 2026','90.2%']]) {
     const stage = section.getByRole('button').filter({hasText:name}).filter({hasText:percentage});
     await stage.click();
-    check(label+' app stage '+name,(await section.locator('[role="status"], [aria-live="polite"]').first().innerText()).includes(name==='After cleanup'?'7,710 token references and 842 hard-coded values':percentage));
+    check(label+' app stage '+name,(await section.locator('[role="status"], [aria-live="polite"]').first().innerText()).includes(name==='Dec 9, 2026'?'7,710 token references and 842 hard-coded values':percentage));
   }
   check(label+' no pilot bars in app dataset',await section.getByRole('button').filter({hasText:'97.8%'}).count()===0);
   check(label+' evidence remains visible after selection',await table.isVisible());
   check(label+' section and page fit viewport',await section.evaluate(el =>
     document.documentElement.scrollWidth<=innerWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
-  const disclosure = section.locator('details');
-  if (await disclosure.count()) {
-    if (!await disclosure.evaluate(el=>el.open)) await disclosure.locator('summary').click();
-    const text = compact(await disclosure.innerText());
-    for (const value of ['405','742','146']) check(label+' UX evidence '+value,text.includes(value),text);
-    check(label+' timeline has six rows',await disclosure.locator('tbody tr').count()===6);
-    check(label+' pending distinguished',/pending|propos|not.*(?:applied|actual|completed)/i.test(text),text);
-  } else check(label+' UX timeline disclosure exists',false);
+  const timeline = section.locator('section.adoption-timeline');
+  check(label+' timeline permanently visible',await timeline.isVisible());
+  check(label+' no collapsible timeline',await section.locator('details,summary').count()===0);
+  const text = compact(await timeline.innerText());
+  for (const value of ['405','742','146','82.4%','90.2%']) check(label+' historical UX evidence '+value,text.includes(value),text);
+  check(label+' timeline has six visible rows',await timeline.locator('tbody tr').count()===6 && await timeline.locator('tbody tr').last().isVisible());
+  check(label+' pending distinguished',/pending|planned/i.test(text),text);
+  check(label+' main evidence excludes same-day baseline',!evidence.includes('82.4%'));
+  check(label+' app scope expansion explicit',/expand/i.test(await section.innerText()));
+  check(label+' latest audit scope qualified',/latest[^.]*179|179[^.]*latest/i.test(evidence),evidence);
+  check(label+' approximately six weeks visible',/approximately six weeks/i.test(await section.innerText()));
+
 }
 (async () => {
   const browser = await pw[process.env.BROWSER_ENGINE || 'chromium'].launch({headless:true});

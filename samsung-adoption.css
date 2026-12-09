@@ -2,7 +2,7 @@
 .adoption-controls{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;width:fit-content;margin:0 auto 32px;background:var(--surface)}
 .adoption-controls button{font:inherit;font-size:14px;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:transparent;color:var(--muted)}
 .adoption-controls button[aria-pressed=true]{background:var(--text);color:var(--bg)}
-.samsung-adoption button:focus-visible,.samsung-adoption summary:focus-visible,.adoption-table-scroll:focus-visible{outline:3px solid var(--sky);outline-offset:5px}
+.samsung-adoption button:focus-visible,.adoption-table-scroll:focus-visible{outline:3px solid var(--sky);outline-offset:5px}
 .adoption-chart{padding:clamp(20px,4vw,48px);background:var(--surface);border:1px solid var(--line);border-radius:20px}
 .adoption-chart-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:40px}
 .adoption-chart-heading h3{font-size:22px;margin:0;letter-spacing:-.03em}
@@ -29,9 +29,9 @@
 .samsung-adoption small{font-size:12px;color:var(--muted)}
 .samsung-adoption .adoption-method{font-size:12px;line-height:1.7;color:var(--muted);max-width:none;text-align:left;margin:18px 0 0}
 .adoption-timeline{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
-.adoption-timeline summary{cursor:pointer;font-size:18px;font-weight:500}
-.adoption-timeline summary span{font-size:13px;color:var(--muted);font-weight:400;margin-left:12px}
+.adoption-timeline h3{margin:0;font-size:18px;font-weight:500}
+.adoption-timeline h3 span{font-size:13px;color:var(--muted);font-weight:400;margin-left:12px}
 .adoption-timeline tbody th{width:15%;min-width:110px}
 .adoption-timeline td{min-width:120px}
-@media(max-width:600px){.adoption-controls{width:100%}.adoption-controls button{flex:1;padding:12px 8px;font-size:12px}.adoption-chart-heading{flex-direction:column;margin-bottom:28px}.adoption-bars{gap:12px}.adoption-plot{gap:8px}.adoption-fill b{font-size:16px}.adoption-stage{font-size:11px}.adoption-table-scroll table{min-width:600px}.adoption-timeline summary span{display:block;margin:8px 0 0}.adoption-timeline table{min-width:840px}}
+@media(max-width:600px){.adoption-controls{width:100%}.adoption-controls button{flex:1;padding:12px 8px;font-size:12px}.adoption-chart-heading{flex-direction:column;margin-bottom:28px}.adoption-bars{gap:12px}.adoption-plot{gap:8px}.adoption-fill b{font-size:16px}.adoption-stage{font-size:11px}.adoption-table-scroll table{min-width:600px}.adoption-timeline h3 span{display:block;margin:8px 0 0}.adoption-timeline table{min-width:840px}}
 @media(prefers-reduced-motion:reduce){.adoption-fill{transition:none}}
